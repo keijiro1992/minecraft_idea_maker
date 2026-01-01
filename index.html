@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Idea - 3D Voxel Editor</title>
+    <meta name="description" content="Minecraftのアイディアを3Dで素早く記録できるボクセルエディタ">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="logo">🧱 Minecraft Idea</h1>
+            <div class="project-controls">
+                <input type="text" id="projectName" placeholder="プロジェクト名" value="新規プロジェクト">
+                <button id="saveBtn" class="btn btn-primary">💾 保存</button>
+                <button id="loadBtn" class="btn btn-secondary">📂 読込</button>
+                <button id="newBtn" class="btn btn-danger">🗑️ 新規</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Toolbar -->
+            <aside class="toolbar">
+                <div class="tool-section">
+                    <h3>ブロック</h3>
+                    <div id="colorPalette" class="color-palette"></div>
+                </div>
+                <div class="tool-section">
+                    <h3>操作</h3>
+                    <ul class="help-list">
+                        <li>🖱️ 左クリック / E: 配置</li>
+                        <li>⇧ Shift+クリック / X: 削除</li>
+                        <li>🔄 右ドラッグ / WASD / 矢印: 回転</li>
+                        <li>🔍 ホイール / Q,R: ズーム</li>
+                    </ul>
+                </div>
+                <div class="tool-section">
+                    <h3>統計</h3>
+                    <p id="blockCount">ブロック数: 0</p>
+                </div>
+            </aside>
+
+            <!-- 3D Canvas -->
+            <div id="canvasContainer" class="canvas-container"></div>
+        </main>
+
+        <!-- Load Modal -->
+        <div id="loadModal" class="modal hidden">
+            <div class="modal-content">
+                <h2>プロジェクトを読み込む</h2>
+                <ul id="projectList" class="project-list"></ul>
+                <button id="closeModalBtn" class="btn btn-secondary">閉じる</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
